@@ -1,5 +1,6 @@
 import React from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaInstagram, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
+import SFLogo from './SFLogo';
 
 const Footer = () => {
   return (
@@ -11,24 +12,13 @@ const Footer = () => {
 
           {/* Left Column: Brand & Bio */}
           <div>
-            <h3 className="text-2xl font-bold text-white mb-6">Soham Fegade</h3>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-8 max-w-sm">
+            <div className="flex items-center gap-3 mb-6">
+              <SFLogo className="h-8 w-auto shrink-0" />
+              <h3 className="text-2xl font-bold text-white">Soham Fegade</h3>
+            </div>
+            <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-sm">
               Artificial Intelligence & Data Science Engineer
             </p>
-            <div className="flex gap-4">
-              <a href="https://www.linkedin.com/in/soham-fegade/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-[#27272a] flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:-translate-y-1 transition-all duration-300">
-                <FaLinkedin size={18} />
-              </a>
-              <a href="https://github.com/sohamfegade" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-[#27272a] flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:-translate-y-1 transition-all duration-300">
-                <FaGithub size={18} />
-              </a>
-              <a href="https://www.instagram.com/sohamfegade/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full border border-[#27272a] flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:-translate-y-1 transition-all duration-300">
-                <FaInstagram size={18} />
-              </a>
-              <a href="mailto:sohamfegade3@gmail.com" className="w-10 h-10 rounded-full border border-[#27272a] flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:-translate-y-1 transition-all duration-300">
-                <FaEnvelope size={18} />
-              </a>
-            </div>
           </div>
 
           {/* Middle Column: Quick Links */}

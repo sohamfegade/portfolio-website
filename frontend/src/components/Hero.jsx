@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
-import { ArrowRight, Download, ChevronDown, Code, Database, Cpu, Terminal, Globe, Layers, Mail } from 'lucide-react';
+import { ArrowRight, FileText, ChevronDown, Code, Database, Cpu, Terminal, Globe, Layers, Mail } from 'lucide-react';
+import { FaGithub, FaLinkedin, FaEnvelope, FaInstagram } from 'react-icons/fa';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 
@@ -17,6 +18,7 @@ const Hero = ({ isLoaded = true }) => {
     gsap.set('.hero-title', { opacity: 0, scale: 0.9 });
     gsap.set('.hero-desc', { opacity: 0, y: 20 });
     gsap.set('.hero-btn', { opacity: 0, y: 20 });
+    gsap.set('.hero-social', { opacity: 0, y: 16 });
     gsap.set('.floating-icon', { opacity: 0, scale: 0 });
 
     tl.to('.hero-pill', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' })
@@ -24,6 +26,7 @@ const Hero = ({ isLoaded = true }) => {
       .to('.hero-desc', { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, '-=0.4')
       .to('.typewriter-char', { opacity: 1, duration: 0.01, stagger: 0.015, ease: 'none' }, '-=0.2')
       .to('.hero-btn', { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, '-=0.4')
+      .to('.hero-social', { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', clearProps: 'transform' }, '-=0.4')
       .to('.floating-icon', { opacity: 1, scale: 1, duration: 0.8, stagger: 0.15, ease: 'back.out(1.5)' }, '-=0.6');
 
     // Continuous breathing effect for background scale
@@ -187,11 +190,27 @@ const Hero = ({ isLoaded = true }) => {
             View Projects
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </a>
-          
-          <a href="/resume.pdf" download className="hero-btn w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-[#1f1f1f] border border-gray-700 text-white font-semibold rounded-lg transition-all flex items-center justify-center gap-2">
-            Download Resume
-            <Download size={18} />
-          </a> 
+
+          <a href="/resume.html" target="_blank" rel="opener" className="hero-btn w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-[#1f1f1f] border border-gray-700 text-white font-semibold rounded-lg transition-all flex items-center justify-center gap-2">
+            View Resume
+            <FileText size={18} />
+          </a>
+        </div>
+
+        {/* Social Links */}
+        <div className="flex items-center justify-center gap-4 mt-8">
+          <a href="https://www.linkedin.com/in/soham-fegade/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hero-social w-10 h-10 rounded-full border border-[#27272a] bg-[#171717]/60 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:border-gray-600 hover:-translate-y-1 transition-all duration-300">
+            <FaLinkedin size={18} />
+          </a>
+          <a href="https://github.com/sohamfegade" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hero-social w-10 h-10 rounded-full border border-[#27272a] bg-[#171717]/60 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:border-gray-600 hover:-translate-y-1 transition-all duration-300">
+            <FaGithub size={18} />
+          </a>
+          <a href="https://www.instagram.com/sohamfegade/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hero-social w-10 h-10 rounded-full border border-[#27272a] bg-[#171717]/60 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:border-gray-600 hover:-translate-y-1 transition-all duration-300">
+            <FaInstagram size={18} />
+          </a>
+          <a href="mailto:sohamfegade3@gmail.com" aria-label="Email" className="hero-social w-10 h-10 rounded-full border border-[#27272a] bg-[#171717]/60 backdrop-blur-sm flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#1a1a1a] hover:border-gray-600 hover:-translate-y-1 transition-all duration-300">
+            <FaEnvelope size={18} />
+          </a>
         </div>
 
       </div>

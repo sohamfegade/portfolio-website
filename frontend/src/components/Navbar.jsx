@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import SFLogo from './SFLogo';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,14 +44,16 @@ const Navbar = () => {
           bg-[#171717]/80 backdrop-blur-md border border-[#27272a] 
           ${isScrolled ? 'shadow-xl rounded-full py-3 px-6 md:px-8' : 'rounded-full py-4 px-6 md:px-10 shadow-lg'}`}
       >
-        <div className="md:hidden">
-          <a href="#home" className="text-xl font-bold tracking-tighter text-white">
-            SF<span className="text-accent"></span>
-          </a>
-        </div>
+        <a
+          href="#home"
+          aria-label="Soham Fegade Home"
+          className="flex items-center shrink-0 md:mr-5 lg:mr-6 md:pr-5 lg:pr-6 md:border-r md:border-[#27272a] hover:opacity-90 transition-opacity"
+        >
+          <SFLogo className="h-6 sm:h-7 w-auto" />
+        </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex gap-6 items-center">
+        <nav className="hidden md:flex md:gap-4 lg:gap-6 items-center">
           {navLinks.map((link) => (
             <a
               key={link.name}
