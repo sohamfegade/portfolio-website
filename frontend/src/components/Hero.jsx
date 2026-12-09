@@ -191,7 +191,7 @@ const Hero = ({ isLoaded = true }) => {
             <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
           </a>
 
-          <a href="/resume.html" target="_blank" rel="opener" className="hero-btn w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-[#1f1f1f] border border-gray-700 text-white font-semibold rounded-lg transition-all flex items-center justify-center gap-2">
+          <a href={`/resume.html?v=${import.meta.env.VITE_BUILD_VERSION || '1'}`} target="_blank" rel="opener" className="hero-btn w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-[#1f1f1f] border border-gray-700 text-white font-semibold rounded-lg transition-all flex items-center justify-center gap-2">
             View Resume
             <FileText size={18} />
           </a>
